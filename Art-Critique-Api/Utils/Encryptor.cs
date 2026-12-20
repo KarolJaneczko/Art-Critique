@@ -4,10 +4,20 @@ using System.Text;
 namespace Art_Critique_Api.Utils {
     public static class Encryptor {
         #region Properties
-        private const string Key = "a32axh431h3u2137xddd6aa2137x1939";
+        // AES-256 key (32 characters). Never hardcode it - set it through configuration
+        // (user-secrets or the Encryption__Key environment variable), see Program.cs.
+        private static string? key;
+        private static string Key => key ?? throw new InvalidOperationException("Encryptor has not been initialized with a key.");
         #endregion
 
         #region Methods
+        public static void Initialize(string? encryptionKey) {
+            if (string.IsNullOrEmpty(encryptionKey) || Encoding.UTF8.GetByteCount(encryptionKey) != 32) {
+                throw new InvalidOperationException("Configuration value 'Encryption:Key' must be set to a 32-byte string.");
+            }
+            key = encryptionKey;
+        }
+
         public static string EncryptString(string input) {
             byte[] iv = new byte[16];
             byte[] array;
