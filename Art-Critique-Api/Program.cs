@@ -2,10 +2,12 @@ using Art_Critique_Api.Entities;
 using Art_Critique_Api.Models.Base;
 using Art_Critique_Api.Services;
 using Art_Critique_Api.Services.Interfaces;
+using Art_Critique_Api.Utils;
 using Microsoft.EntityFrameworkCore;
 using MySql.EntityFrameworkCore.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+Encryptor.Initialize(builder.Configuration["Encryption:Key"]);
 builder.Services.AddEntityFrameworkMySQL().AddDbContext<ArtCritiqueDbContext>(options => {
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
     if (string.IsNullOrEmpty(connectionString)) {
@@ -38,5 +40,5 @@ async Task AddServices() {
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen();
     await Task.CompletedTask;
-    //Scaffold-DbContext "server=localhost;port=3306;user=root;password=Niewiem123;database=art-critique-db" MySql.EntityFrameworkCore -OutputDir Entities -f
+    //Scaffold-DbContext "Name=ConnectionStrings:DefaultConnection" MySql.EntityFrameworkCore -OutputDir Entities -f
 }

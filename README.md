@@ -15,6 +15,24 @@ This project was created as part of a bachelor's thesis, made by Karol Janeczko.
 - Design Pattern: RESTful API architecture
 - Authentication: Token-based authentication for user sessions
 
+## Configuration
+
+The API does not keep any credentials in the repository. Before running it, provide them with
+[user-secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) (from the `Art-Critique-Api` directory):
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "server=localhost;port=3306;user=<user>;password=<password>;database=art-critique-db"
+dotnet user-secrets set "Encryption:Key" "<32-character key>"
+dotnet user-secrets set "Mail:Address" "<mailbox address>"
+dotnet user-secrets set "Mail:Password" "<mailbox password>"
+```
+
+or with the environment variables `ConnectionStrings__DefaultConnection`, `Encryption__Key`, `Mail__Address` and `Mail__Password`.
+Mail settings are optional; without them registration e-mails are not sent.
+
+The user rows in `Database/art-critique-db_t_user.sql` have their passwords removed, so set new passwords for them
+(encrypted with your own `Encryption:Key`) or register new accounts.
+
 ## Assets
 
 ### Fonts

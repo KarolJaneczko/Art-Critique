@@ -43,7 +43,7 @@ CREATE TABLE `t_user` (
 
 LOCK TABLES `t_user` WRITE;
 /*!40000 ALTER TABLE `t_user` DISABLE KEYS */;
-INSERT INTO `t_user` VALUES (1,'admin','Ir9ejJT29XfvQ9K2UAZYUA==','admin@art-critique.pl','2023-05-21 21:02:18',1,'YC8P2YJJKKKWGOG1THSZK4QHBNONWG'),(2,'user1','YgT2K8AIWkRxcbHXQZq05Q==','user1@user1.pl','2023-06-04 14:38:18',0,NULL),(3,'user2','wME3oTTqD3Xj068cfRs72Q==','user2@user2.pl','2023-06-04 16:42:46',0,NULL);
+INSERT INTO `t_user` VALUES (1,'admin','***REMOVED***','admin@art-critique.pl','2023-05-21 21:02:18',1,NULL),(2,'user1','***REMOVED***','user1@user1.pl','2023-06-04 14:38:18',0,NULL),(3,'user2','***REMOVED***','user2@user2.pl','2023-06-04 16:42:46',0,NULL);
 /*!40000 ALTER TABLE `t_user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

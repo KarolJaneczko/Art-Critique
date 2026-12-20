@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Art_Critique_Api</RootNamespace>
+    <UserSecretsId>c67fe955-fc4b-4ace-83bb-c0353f449a1d</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
